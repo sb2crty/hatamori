@@ -162,6 +162,63 @@
   .cal-day-h{font-weight:800;color:var(--green);margin-bottom:4px}
   .cal-wx .big{font-size:20px;vertical-align:-2px} .cal-wx .hi{color:var(--danger)} .cal-wx .lo{color:var(--frost)}
   .cal-sum{font-size:13.5px}
+  .pc-quick{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+  .pc-quick::-webkit-scrollbar{display:none}
+  .pc-quick button{flex:none;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+  .pc-quick button.on{background:var(--green);border-color:var(--green);color:#fff}
+  .pc-tg{color:var(--soil);margin-top:1px}
+  /* per-crop history */
+  .dc-bar-wrap{margin:12px 0 10px}
+  .dc-bar-h{font-size:12px;font-weight:800;color:var(--green);margin:0 2px 6px;display:flex;justify-content:space-between;align-items:center;letter-spacing:.04em}
+  .dc-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .dc-bar::-webkit-scrollbar{display:none}
+  .dc-chip{flex:none;scroll-snap-align:start;display:grid;grid-template-columns:auto auto;align-items:center;column-gap:6px;row-gap:1px;
+    border:1.5px solid var(--line-strong);background:var(--surface);border-radius:14px;padding:7px 11px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:44px}
+  .dc-chip .dn{font-weight:800;font-size:13.5px;white-space:nowrap}
+  .dc-chip .dc-n{font-size:11px;font-weight:800;background:var(--surface-2);border-radius:999px;padding:1px 7px;justify-self:end}
+  .dc-chip .dc-sub{grid-column:1/3;font-size:10.5px;color:var(--ink-soft)}
+  .dc-chip.zero{opacity:.7}
+  .dc-chip.on{background:var(--green);border-color:var(--green);color:#fff;opacity:1}
+  .dc-chip.on .dc-n{background:rgba(255,255,255,.22);color:#fff} .dc-chip.on .dc-sub{color:rgba(255,255,255,.85)}
+  .dc-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+  .dc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dc-name{font-size:19px;font-weight:800;line-height:1.25}
+  .dc-day{text-align:center;background:var(--safe-bg);color:var(--green);border-radius:12px;padding:4px 10px;line-height:1.1}
+  .dc-day b{display:block;font-size:20px} .dc-day span{font-size:10.5px;font-weight:700}
+  .dc-cyc{margin:6px 0 10px}
+  .dc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .dc-tile{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-width:0}
+  .dc-tile .tl{font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .dc-tile .tv{font-size:17px;font-weight:800;color:var(--green)}
+  .dc-tile .ts{font-size:11px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .dc-tile.none .tv{color:var(--ink-soft)}
+  .dc-counts{margin-top:10px;font-size:13px} .dc-counts b{font-size:15px;color:var(--green);margin:0 1px}
+  .dc-ings{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+  .dc-ing{display:inline-block;font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 4px 4px 0}
+  .dc-ing.full{border-color:var(--caution);background:var(--caution-bg,#fff6e0)} .dc-ing.bad{border-color:var(--danger);color:var(--danger);font-weight:700}
+  .dc-filter{margin:4px 0 10px}
+  .dc-filter .seg{margin-bottom:8px}
+  .dc-filter .seg button[disabled]{opacity:.4}
+  .dc-kinds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .dc-kinds::-webkit-scrollbar{display:none}
+  .dc-kinds button{flex:none;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer}
+  .dc-kinds button.on{background:var(--soil);border-color:var(--soil);color:#fff}
+  .dc-tl{position:relative}
+  .dc-month{font-size:12.5px;font-weight:800;color:var(--green);margin:14px 2px 6px;display:flex;justify-content:space-between}
+  .dc-month span{font-weight:600;color:var(--ink-soft)}
+  .dc-row{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;overflow:hidden}
+  .dc-row.open{border-color:var(--green)}
+  .dc-row .entry{margin:0 8px 8px;border-style:dashed}
+  .dc-rowbtn{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:none;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-height:52px}
+  .dc-date{flex:none;width:34px;text-align:center;line-height:1.05}
+  .dc-date b{display:block;font-size:18px} .dc-date i{font-style:normal;font-size:10.5px;color:var(--ink-soft)}
+  .dc-body{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+  .dc-body .kind{font-size:11px;font-weight:800;color:#fff;background:var(--soil);border-radius:6px;padding:2px 7px}
+  .dc-body .kind.k-bouj{background:var(--warn)} .dc-body .kind.k-hiryo{background:var(--safe)} .dc-body .kind.k-syukaku{background:var(--caution)} .dc-body .kind.k-kansui{background:var(--frost)}
+  .dc-items{flex-basis:100%;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dc-rac{flex-basis:100%;line-height:1}
+  .dc-rac .rac{font-size:9.5px}
+  .dc-chev{flex:none;font-size:10px;color:var(--ink-soft)}
   .cat-h{font-size:12px;font-weight:800;color:var(--green);margin:14px 2px 8px;letter-spacing:.04em}
   .usagebox.bad{border-color:var(--danger);background:var(--danger-bg)}
   .usagebox .limcrop{font-weight:800;margin:8px 0 2px;font-size:13px}
@@ -1447,7 +1504,96 @@ const AGENTS = [
   P('サンヨール','殺虫殺菌',['DBEDC','FRAC M01']),
   P('ナメトックス','殺虫',['メタアルデヒド（ナメクジ用）','—']),
   P('マイキラー','殺虫',['メタアルデヒド（ナメクジ用）','—']),
+  /* --- 家庭園芸用（葉を食べる虫・ケムシ・アオムシなど） --- */
+  P('アースガーデン 葉を食べる虫退治','殺虫',['エトフェンプロックス','IRAC 3A']),
+  P('アースガーデン 野菜うまし','殺虫殺菌',['ジノテフラン','IRAC 4A'],['ペンチオピラド','FRAC 7']),
+  P('アースガーデン いろいろな植物つよし','殺虫',['ジノテフラン','IRAC 4A']),
+  P('アースガーデン いろいろな植物つよし 粒','殺虫',['ジノテフラン','IRAC 4A']),
+  P('アースガーデン 花いとし','殺虫殺菌',['ジノテフラン','IRAC 4A'],['エトフェンプロックス','IRAC 3A'],['ミルベメクチン','IRAC 6'],['ペンチオピラド','FRAC 7']),
+  P('アースガーデン ケムシ撃滅','殺虫',['ペルメトリン','IRAC 3A']),
+  P('カダンスプレーEX','殺虫',['チアメトキサム','IRAC 4A']),
+  P('カダンプラスDX','殺虫殺菌',['エマメクチン安息香酸塩','IRAC 6'],['チアメトキサム','IRAC 4A'],['ジフェノコナゾール','FRAC 3']),
+  P('STゼンターリ顆粒水和剤','殺虫',['BT（アイザワイ系）','IRAC 11A']),
+  P('ベニカS乳剤','殺虫',['ペルメトリン','IRAC 3A']),
+  P('ベニカベジフル乳剤','殺虫',['ペルメトリン','IRAC 3A']),
+  P('ベニカワイドケアスプレー','殺虫殺菌',['クロチアニジン','IRAC 4A'],['ミクロブタニル','FRAC 3'],['フェンプロパトリン','IRAC 3A']),
+  P('ベニカJスプレー','殺虫',['クロチアニジン','IRAC 4A'],['フェンプロパトリン','IRAC 3A']),
+  P('ベニカベジフルVスプレー','殺虫殺菌',['クロチアニジン','IRAC 4A'],['ミクロブタニル','FRAC 3']),
+  P('ベニカDX','殺虫殺菌',['ブプロフェジン','IRAC 16'],['ペルメトリン','IRAC 3A'],['ミクロブタニル','FRAC 3']),
+  P('モスピラン液剤','殺虫',['アセタミプリド','IRAC 4A']),
+  P('サンケイデナポン5%ベイト','殺虫',['NAC（カルバリル）','IRAC 1A']),
+  P('ネキリベイト','殺虫',['ペルメトリン','IRAC 3A']),
+  P('ダイアジノン粒剤3','殺虫',['ダイアジノン','IRAC 1B']),
+  P('家庭園芸用スミチオン乳剤','殺虫',['MEP（フェニトロチオン）','IRAC 1B']),
+  P('家庭園芸用マラソン乳剤','殺虫',['マラソン','IRAC 1B']),
+  P('スミソン乳剤','殺虫',['マラソン','IRAC 1B'],['MEP（フェニトロチオン）','IRAC 1B']),
+  P('家庭園芸用GFオルトラン水和剤','殺虫',['アセフェート','IRAC 1B']),
+  P('家庭園芸用GFオルトラン粒剤','殺虫',['アセフェート','IRAC 1B']),
+  P('STダコニール1000','殺菌',['TPN（クロロタロニル）','FRAC M05']),
+  P('GFベンレート水和剤','殺菌',['ベノミル','FRAC 1']),
+  P('STサプロール乳剤','殺菌',['トリホリン','FRAC 3']),
+  /* --- 葉を食べる虫（チョウ目など）向けの農業用 --- */
+  P('マトリックフロアブル','殺虫',['メトキシフェノジド','IRAC 18']),
+  P('カウンター乳剤','殺虫',['ノバルロン','IRAC 15']),
+  P('スカウトフロアブル','殺虫',['トラロメトリン','IRAC 3A']),
+  P('サムコルフロアブル10','殺虫',['クロラントラニリプロール','IRAC 28']),
+  P('トクチオン乳剤','殺虫',['プロチオホス','IRAC 1B']),
+  P('ジェイエース水溶剤','殺虫',['アセフェート','IRAC 1B']),
+  P('トアロー水和剤CT','殺虫',['BT（クルスターキ系）','IRAC 11A']),
+  P('トアローフロアブルCT','殺虫',['BT（クルスターキ系）','IRAC 11A']),
+  P('バシレックス水和剤','殺虫',['BT（クルスターキ系＋アイザワイ系）','IRAC 11A']),
+  P('エコマスターBT','殺虫',['BT（アイザワイ系）','IRAC 11A']),
+  P('サブリナフロアブル','殺虫',['BT（アイザワイ系）','IRAC 11A']),
+  P('ジャックポット顆粒水和剤','殺虫',['BT（アイザワイ系）','IRAC 11A']),
+  P('フローバックDF','殺虫',['BT（アイザワイ系）','IRAC 11A']),
+  P('チューンアップ顆粒水和剤','殺虫',['BT（クルスターキ系）','IRAC 11A']),
+  P('バイオマックスDF','殺虫',['BT（クルスターキ系）','IRAC 11A']),
+  P('ファイブスター顆粒水和剤','殺虫',['BT（クルスターキ系）','IRAC 11A']),
 ];
+/* 主な対象（検索・表示用の目安。使える作物・害虫は必ずラベルで確認） */
+const CHO='チョウ目（アオムシ・ヨトウムシ・コナガ・ハスモンヨトウなど）葉を食べる虫';
+const AGENT_TG={
+  'アースガーデン 葉を食べる虫退治':'葉を食べる虫（アオムシ・ヨトウムシ・ケムシなど）・カメムシ・コナジラミ・アブラムシ',
+  'アースガーデン 野菜うまし':'アブラムシ・ウリハムシ・アザミウマ・カメムシ・ケムシ・コナカイガラムシ・うどんこ病・さび病・黒星病',
+  'アースガーデン いろいろな植物つよし':'アブラムシ・コナジラミ・アザミウマ・カイガラムシ・ケムシ・カメムシ　※「野菜つよし」と呼ばれることも',
+  'アースガーデン いろいろな植物つよし 粒':'アブラムシ・アオムシ・アザミウマ・ハモグリバエ・キスジノミハムシ（土にまく）',
+  'アースガーデン 花いとし':'アブラムシ・ハダニ・ハスモンヨトウ・コガネムシ・チュウレンジハバチ・ケムシ類',
+  'アースガーデン ケムシ撃滅':'ケムシ（チャドクガ・アメリカシロヒトリなど）',
+  'カダンスプレーEX':'アブラムシ・コナジラミ・カメムシ・ハモグリバエ・カイガラムシ',
+  'カダンプラスDX':'アブラムシ・コナジラミ・ハダニ・テントウムシダマシ・アオムシ・ハスモンヨトウ・うどんこ病・黒星病など',
+  'ロハピ':'アオムシ・アブラムシ・コナジラミ・ハダニ・うどんこ病・黒星病',
+  'STゼンターリ顆粒水和剤':CHO,
+  'ベニカS乳剤':'ケムシ・アオムシ・ヨトウムシなど葉を食べる虫',
+  'ベニカベジフル乳剤':'アオムシ・ヨトウムシ・カメムシなど',
+  'ベニカベジフルスプレー':'アオムシ・アブラムシ・アザミウマ・カメムシなど',
+  'ベニカXネクストスプレー':'アブラムシ・オオタバコガ・ヨトウムシ・テントウムシダマシ・ハダニ・ハモグリバエ・病気',
+  'ベニカXファインスプレー':'アブラムシ・コナジラミ・ヨトウムシ・ハダニ・ハモグリバエ・病気',
+  'ベニカグリーンVスプレー':'アオムシ・ヨトウムシ・アブラムシ・病気',
+  'ベニカワイドケアスプレー':'アオムシ・ヨトウムシ・アブラムシ・病気',
+  'ベニカナチュラルスプレー':'ヨトウムシ・アオムシ・アブラムシ・コナジラミ・ハダニ',
+  'ベニカR乳剤':'ヨトウムシ・ケムシなど',
+  'ベニカ水溶剤':'アオムシ・アブラムシ・アザミウマ・カメムシ',
+  'ベニカXガード粒剤':'アオムシ・アブラムシ（土にまく）',
+  'パイベニカVスプレー':'アオムシ・アブラムシ・ケムシ（除虫菊）',
+  'オルトランDX粒剤':'アオムシ・アブラムシ・ヨトウムシなど（土にまく）',
+  'モスピラン液剤':'アオムシ・アブラムシ・コナジラミ',
+  'サンケイデナポン5%ベイト':'ヨトウムシ・ネキリムシ（株元にまく）',
+  'ネキリベイト':'ネキリムシ・ヨトウムシ（株元にまく）',
+  '家庭園芸用スミチオン乳剤':'アオムシ・ヨトウムシ・アブラムシ・カメムシなど',
+  '家庭園芸用マラソン乳剤':'アオムシ・ヨトウムシ・アブラムシなど',
+  'スミソン乳剤':'アブラムシ・ケムシ・カイガラムシなど',
+  '家庭園芸用GFオルトラン水和剤':'アオムシ・ヨトウムシ・アブラムシなど',
+  '家庭園芸用GFオルトラン粒剤':'アオムシ・ヨトウムシ・アブラムシなど（土にまく）',
+  'ナメトックス':'ナメクジ・カタツムリ','マイキラー':'ナメクジ・カタツムリ','スラゴ':'ナメクジ・カタツムリ',
+};
+['ゼンターリ顆粒水和剤','エスマルクDF','デルフィン顆粒水和剤','トアロー水和剤CT','トアローフロアブルCT','バシレックス水和剤','エコマスターBT','サブリナフロアブル',
+ 'ジャックポット顆粒水和剤','フローバックDF','チューンアップ顆粒水和剤','バイオマックスDF','ファイブスター顆粒水和剤',
+ 'プレバソンフロアブル5','サムコルフロアブル10','フェニックス顆粒水和剤','エクシレルSE','ヨーバルフロアブル','スピノエース顆粒水和剤','ディアナSC',
+ 'アファーム乳剤','グレーシア乳剤','ブロフレアSC','マトリックフロアブル','カウンター乳剤','ノーモルト乳剤','アタブロン乳剤','カスケード乳剤','マッチ乳剤',
+ 'ロムダンフロアブル','ランナーフロアブル','トルネードエースDF','コテツフロアブル','ハチハチ乳剤','トクチオン乳剤','プレオフロアブル','スカウトフロアブル'
+].forEach(n=>{ if(!AGENT_TG[n]) AGENT_TG[n]=CHO; });
+const agentTg=n=>AGENT_TG[n]||'';
+
 
 /* ================= 内蔵 肥料・土壌改良材・その他資材 =================
    npk：代表的な成分（N-P-K, %）。製品ごとに異なるため、必ず袋の表示で確認。 */
@@ -2813,8 +2959,11 @@ function renderDiary(){
   if(diaryTab==='cyc'){ renderCycles(box); return; }
   if(diaryTab==='cal'){ renderCalendar(box); return; }
 
-  const add=el('button','btn','＋ 記録を追加'); add.id='recAdd'; add.onclick=()=>openRecordModal(); box.appendChild(add);
-  box.appendChild(el('p','mini','品目を複数選ぶと、同じ内容をまとめて記録できます（防除・施肥など全作業共通）。'));
+  const add=el('button','btn',diaryCrop?`＋ ${esc(diaryCrop)}の記録を追加`:'＋ 記録を追加'); add.id='recAdd';
+  add.onclick=()=>openRecordModal(null,null,diaryCrop||null); box.appendChild(add);
+  if(!diaryCrop) box.appendChild(el('p','mini','品目を複数選ぶと、同じ内容をまとめて記録できます（防除・施肥など全作業共通）。'));
+  if(S.entries.length||S.crops.length) box.appendChild(diaryCropBar());
+  if(diaryCrop){ renderCropHistory(box,diaryCrop); return; }
 
   if(!S.entries.length){
     box.appendChild(el('div','empty','<div class="big">📖</div>まだ記録がありません。<br>「持っている資材」に農薬や肥料を登録しておくと、記録時に選ぶだけで入力できます。'));
@@ -2829,6 +2978,111 @@ function renderDiary(){
     }
     box.appendChild(entryNode(e));
   }
+}
+/* ================= 品目ごとの作業履歴 =================
+   日誌の上の品目チップで選ぶと、その品目の「最後の作業」「この作の回数・成分の使用回数」と、作業の時系列を表示する */
+let diaryCrop=null, dcKind='all', dcPeriod=null;
+const dcOpen=new Set();
+function diaryEntriesHere(){ const multi=S.locs.length>1; return S.entries.filter(e=>!multi||sameLoc(e.locId,S.locId)); }
+function diaryCropBar(){
+  const es=diaryEntriesHere(), cnt={}, last={};
+  es.forEach(e=>{ if(!e.crop) return; cnt[e.crop]=(cnt[e.crop]||0)+1; if(!last[e.crop]||e.date>last[e.crop]) last[e.crop]=e.date; });
+  const names=[...new Set([...S.crops,...Object.keys(cnt)])];
+  if(diaryCrop&&!names.includes(diaryCrop)) names.unshift(diaryCrop);
+  const wrap=el('div','dc-bar-wrap');
+  wrap.innerHTML=`<div class="dc-bar-h">品目で見る${S.locs.length>1&&S.loc?`<span class="mini">📍${esc(S.loc.name||'')}</span>`:''}</div>`;
+  const bar=el('div','dc-bar'); bar.id='dcBar';
+  const chip=(name,label,n,sub)=>{ const b=el('button','dc-chip'+((diaryCrop||null)===name?' on':'')+(n?'':' zero'));
+    b.dataset.crop=name||''; b.innerHTML=`<span class="dn">${esc(label)}</span><span class="dc-n">${n}</span>${sub?`<span class="dc-sub">${sub}</span>`:''}`;
+    b.onclick=()=>{ diaryCrop=name; dcKind='all'; dcPeriod=null; dcOpen.clear(); renderDiary();
+      const c=document.querySelector('#dcBar .dc-chip.on'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'nearest',inline:'center'}); };
+    return b; };
+  bar.appendChild(chip(null,'すべて',es.length,''));
+  for(const n of names){
+    const c=cropByName(n), lab=c&&c.base?`${c.base}・${c.v||n.split('・').pop()}`:n;
+    bar.appendChild(chip(n,lab,cnt[n]||0,last[n]?`最後 ${md(last[n])}`:'記録なし'));
+  }
+  wrap.appendChild(bar);
+  return wrap;
+}
+function daysAgo(d){ const n=Math.round((new Date(todayISO()+'T00:00')-new Date(d+'T00:00'))/864e5); return n===0?'今日':n===1?'昨日':n>0?`${n}日前`:`${-n}日後`; }
+function itemsText(e){ const it=(e.items||[]).map(x=>x.name); return it.length?it.join('・'):(e.note||e.target||''); }
+/* その作で、成分ごとの使用回数と（登録データがあれば）上限 */
+function cropIngUsage(crop,locId,cyc,upto){
+  const es=S.entries.filter(e=>e.kind==='bouj'&&e.crop===crop&&sameLoc(e.locId,locId)&&e.date>=cyc.start&&e.date<=upto);
+  const m={};
+  for(const e of es) for(const it of sprayItems(e)) for(const ing of agentIngNames({ing:itemIng(it)})){
+    const r=m[ing]||(m[ing]={n:0,lim:null}); r.n++;
+    const L=regEnabled()&&regLimits(it.name,crop);
+    if(L&&L.ings){ const x=L.ings.find(z=>ingSame(z.name,ing)); if(x&&x.n) r.lim=r.lim==null?x.n:Math.min(r.lim,x.n); }
+  }
+  return Object.entries(m).sort((a,b)=>b[1].n-a[1].n);
+}
+function renderCropHistory(box,crop){
+  const t=todayISO(), locId=S.locId||cropLocId(crop);
+  const all=diaryEntriesHere().filter(e=>e.crop===crop).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id));
+  const cyc=cycleOf(locId,crop,t);
+  if(dcPeriod==null) dcPeriod=cyc.fallback?'all':'cyc';
+  const inCyc=all.filter(e=>e.date>=cyc.start&&e.date<=t);
+
+  // ---- カルテ（概要カード） ----
+  const card=el('div','dc-card'); card.id='dcCard';
+  const c=cropByName(crop);
+  const lastOf=k=>all.find(e=>e.kind===k&&e.date<=t);
+  const TILES=[['bouj','防除'],['hiryo','施肥'],['kansui','灌水'],['syukaku','収穫']];
+  const extra=['teiue','hasyu'].map(k=>lastOf(k)).filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  const dayN=cyc.fallback?null:Math.round((new Date(t+'T00:00')-new Date(cyc.start+'T00:00'))/864e5)+1;
+  const kcnt={}; inCyc.forEach(e=>kcnt[e.kind]=(kcnt[e.kind]||0)+1);
+  const usage=cropIngUsage(crop,locId,cyc,t);
+  card.innerHTML=`<div class="dc-h"><div><div class="dc-name">${esc(crop)}</div>
+      <div class="mini">${(()=>{ const g=c&&CROPS.find(g=>g.items.includes(c)); return g?esc(g.c)+'・':''; })()}${CYCLE_KIND[cropCycleType(crop)]||''}</div></div>
+      ${dayN?`<div class="dc-day"><b>${dayN}</b><span>日目</span></div>`:''}</div>
+    <div class="mini dc-cyc">${cyc.fallback?'⚠ 作の始まりが未登録です（播種・定植の記録か「作の管理」で区切れます）':`今の作：<b>${cyc.start.slice(0,4)}/${md(cyc.start)}〜</b>（${esc(cyc.src)}）`}${extra?`　${kindOf(extra.kind).n} ${md(extra.date)}`:''}</div>
+    <div class="dc-tiles">${TILES.map(([k,n])=>{ const e=lastOf(k);
+      return `<button class="dc-tile${e?'':' none'}" data-k="${k}"><span class="tl">最後の${n}</span><span class="tv">${e?daysAgo(e.date):'—'}</span><span class="ts">${e?esc(md(e.date)+' '+itemsText(e)):'記録なし'}</span></button>`; }).join('')}</div>
+    <div class="dc-counts">${inCyc.length?`この作：${KINDS.filter(k=>kcnt[k.k]).map(k=>`${k.n}<b>${kcnt[k.k]}</b>回`).join('　')}`:'この作の記録はまだありません'}</div>
+    ${usage.length?`<div class="dc-ings"><div class="mini" style="margin-bottom:4px">成分の使用回数（この作）</div>${usage.map(([i,r])=>
+      `<span class="dc-ing${r.lim!=null&&r.n>r.lim?' bad':r.lim!=null&&r.n===r.lim?' full':''}">${esc(i)} <b>${r.n}</b>${r.lim!=null?`/${r.lim}`:''}回</span>`).join('')}</div>`:''}`;
+  card.querySelectorAll('.dc-tile').forEach(b=>b.onclick=()=>{ dcKind=dcKind===b.dataset.k?'all':b.dataset.k; dcPeriod='all'; renderDiary(); });
+  box.appendChild(card);
+
+  // ---- 絞り込み ----
+  const src=dcPeriod==='cyc'?inCyc:all;
+  const kinds=KINDS.filter(k=>src.some(e=>e.kind===k.k));
+  if(dcKind!=='all'&&!kinds.some(k=>k.k===dcKind)) kinds.push(kindOf(dcKind));
+  const f=el('div','dc-filter');
+  f.innerHTML=`<div class="seg dc-period">${[['cyc','今の作'],['all','すべての期間']].map(([v,n])=>`<button data-p="${v}" class="${dcPeriod===v?'on':''}"${v==='cyc'&&cyc.fallback?' disabled':''}>${n}</button>`).join('')}</div>
+    <div class="dc-kinds">${[{k:'all',n:'すべて'},...kinds].map(k=>{ const n=k.k==='all'?src.length:src.filter(e=>e.kind===k.k).length;
+      return `<button data-k="${k.k}" class="${dcKind===k.k?'on':''}">${k.n} ${n}</button>`; }).join('')}</div>`;
+  f.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ dcPeriod=b.dataset.p; renderDiary(); });
+  f.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ dcKind=b.dataset.k; renderDiary(); });
+  box.appendChild(f);
+
+  // ---- 時系列 ----
+  const list=src.filter(e=>dcKind==='all'||e.kind===dcKind);
+  if(!list.length){
+    box.appendChild(el('div','empty',all.length?'この条件の記録はありません。':`<div class="big">🌱</div>${esc(crop)}の記録はまだありません。<br>上のボタンから記録を追加できます。`));
+    return;
+  }
+  const tl=el('div','dc-tl'); tl.id='dcTimeline';
+  let curM=null;
+  for(const e of list){
+    const ym=e.date.slice(0,7);
+    if(ym!==curM){ curM=ym; const n=list.filter(x=>x.date.slice(0,7)===ym).length;
+      tl.appendChild(el('div','dc-month',`${+ym.slice(0,4)}年${+ym.slice(5,7)}月<span>${n}件</span>`)); }
+    const nd=new Date(e.date+'T00:00'), open=dcOpen.has(e.id);
+    const row=el('div','dc-row'+(open?' open':'')); row.dataset.id=e.id;
+    const sp=e.kind==='bouj'?sprayItems(e):[];
+    row.innerHTML=`<button class="dc-rowbtn"><span class="dc-date"><b>${nd.getDate()}</b><i>${DOW[nd.getDay()]}</i></span>
+      <span class="dc-body"><span class="kind k-${e.kind}">${kindOf(e.kind).n}</span>${e.cycleStart?'<span class="etag cyc">作の始まり</span>':''}${e.cycleEnd?'<span class="etag cyc">収穫終了</span>':''}
+        <span class="dc-items">${esc(itemsText(e))||'<span class="mini">（内容なし）</span>'}</span>
+        ${sp.length?`<span class="dc-rac">${racBadges([...new Map(sp.flatMap(it=>itemIng(it)).map(x=>[x[1],x])).values()])}</span>`:''}</span>
+      <span class="dc-chev">${open?'▲':'▼'}</span></button>`;
+    row.querySelector('.dc-rowbtn').onclick=()=>{ open?dcOpen.delete(e.id):dcOpen.add(e.id); renderDiary(); };
+    if(open) row.appendChild(entryNode(e));
+    tl.appendChild(row);
+  }
+  box.appendChild(tl);
 }
 /* ================= カレンダー（過去の作業内容と天気） =================
    日ごとの天気は Open-Meteo の日別値（天気コード・最高/最低気温・降水量）。
@@ -2903,7 +3157,8 @@ function renderCalendar(box){
   if(!calYM) calYM=today.slice(0,7);
   if(!calSel||calSel.slice(0,7)!==calYM) calSel=(today.slice(0,7)===calYM)?today:calYM+'-01';
   const loc=S.locs.find(l=>l.id===S.locId)||S.loc;
-  const ents=S.entries.filter(e=>e.date&&e.date.slice(0,7)===calYM&&(S.locs.length<2||sameLoc(e.locId,S.locId)));
+  if(S.entries.length||S.crops.length) box.appendChild(diaryCropBar());
+  const ents=S.entries.filter(e=>e.date&&e.date.slice(0,7)===calYM&&(S.locs.length<2||sameLoc(e.locId,S.locId))&&(!diaryCrop||e.crop===diaryCrop));
   const byDay={}; ents.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
   const [y,mo]=calYM.split('-').map(Number);
   const head=el('div','cal-head');
@@ -2948,7 +3203,7 @@ function renderCalendar(box){
   box.appendChild(det);
   if(se.length) se.forEach(e=>box.appendChild(entryNode(e)));
   else if(calSel<=today) box.appendChild(el('p','mini','この日の記録はありません。'));
-  const add=el('button','btn ghost','＋ この日の記録を追加'); add.id='calAdd'; add.onclick=()=>openRecordModal(null,calSel);
+  const add=el('button','btn ghost','＋ この日の記録を追加'); add.id='calAdd'; add.onclick=()=>openRecordModal(null,calSel,diaryCrop||null);
   box.appendChild(add);
 
   // 月のまとめ
@@ -3428,7 +3683,8 @@ function renderCycles(box){
         ${past.length?`<details class="lowbox"><summary>作の区切り ${past.length}件</summary>${past.slice().reverse().map(c=>{
           const cy=cycleOf(l.id,crop,c.date), sm=cycleSummary(l.id,crop,cy,cy.end?null:t), now=!cy.end||cy.end>=t;
           return `<div class="mini cyc-row">${now?'<b>今の作</b> ':''}${c.date.slice(0,4)}/${md(c.date)}〜${cy.end?md(cy.end):''}（${esc(c.src)}）・防除${sm.n}回${c.mark?` <button class="link" data-del="${c.mark.id}">取り消す</button>`:c.entry?' <span class="mini">（日誌の記録で区切り）</span>':''}</div>`;}).join('')}</details>`:''}
-        <button class="btn ghost sm" data-act="new" style="margin-top:8px">${label}</button></div>`;
+        <div class="row2" style="margin-top:8px"><button class="btn ghost sm" data-act="hist">記録を見る</button><button class="btn ghost sm" data-act="new">${label}</button></div></div>`;
+      card.querySelector('[data-act="hist"]').onclick=()=>{ if(S.locId!==l.id&&typeof switchLoc==='function') switchLoc(l.id); diaryCrop=crop; dcKind='all'; dcPeriod=null; diaryTab='log'; renderDiary(); window.scrollTo(0,0); };
       card.querySelector('[data-act="new"]').onclick=async()=>{
         const d=await dateDlg(label,type==='annual'?`${crop}（${l.name}）の新しい作の開始日（播種・植付けの日）を選んでください。この日から使用回数を数え直します。`
           :`${crop}（${l.name}）の${type==='tea'?'摘採':'収穫'}が終わった日を選んでください。翌日から次の期間として数え直します。`,t);
@@ -3507,7 +3763,8 @@ function pickCatalog(cats){
     dlgResolve=res;
     const d=$('#dlg'); d.classList.add('wide');
     d.innerHTML=`<h4>内蔵リストから選ぶ</h4>
-      <input id="pcQ" placeholder="名前・成分・種類で検索（例：ダコニール、苦土石灰）" autocomplete="off">
+      <input id="pcQ" placeholder="名前・成分・害虫で検索（例：ダコニール、アオムシ、苦土石灰）" autocomplete="off">
+      <div class="pc-quick" id="pcQuick">${['葉を食べる虫','アオムシ','ヨトウムシ','ケムシ','アブラムシ','ハダニ','ナメクジ','うどんこ病','液肥'].map(w=>`<button data-w="${w}">${w}</button>`).join('')}</div>
       <div class="seg pc-tabs" style="margin:10px 0 6px">${tabs.map(t=>`<button data-t="${t[0]}">${t[0]}</button>`).join('')}</div>
       <div class="pc-list" id="pcList"></div>
       <div id="pcNew"></div>
@@ -3517,19 +3774,19 @@ function pickCatalog(cats){
       d.querySelectorAll('.pc-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
       const tc=tabs.find(t=>t[0]===tab)[1];
       const k=toKata(q.trim());
-      const rows=all.filter(m=>(!tc||tc.includes(m.cat))&&(!k||toKata(m.name+' '+(m.type||'')+' '+(m.ing||[]).map(x=>x.join(' ')).join(' ')+' '+(m.npk||'')).includes(k)));
+      const rows=all.filter(m=>(!tc||tc.includes(m.cat))&&(!k||toKata(m.name+' '+(m.type||'')+' '+(m.ing||[]).map(x=>x.join(' ')).join(' ')+' '+(m.npk||'')+' '+agentTg(m.name)+' '+(m.note||'')).includes(k)));
       list.innerHTML=rows.length?'':'<div class="mini" style="padding:14px 4px">見つかりません。下のボタンから自分の資材として登録できます。</div>';
       for(const m of rows.slice(0,400)){
         const own=!!invByName(m.name), on=sel.has(m.name);
         const r=el('div','pc-row'+(on?' on':'')+(own?' own':'')+(own&&!cats?' locked':''));
         const meta=m.cat==='農薬'?racBadges(m.ing):npkBadge(m);
         r.innerHTML=`<span class="pc-ck">${on||(own&&!cats)?'✓':''}</span><div style="min-width:0;flex:1"><div class="pc-n">${esc(m.name)}${meta}</div>
-          <div class="mini">${esc(m.cat==='農薬'?(m.type+'・'+agentIngNames(m).join('・')):(m.cat+(m.type?'・'+m.type:'')))}${own?'　<b>登録済み</b>':''}</div></div>`;
+          <div class="mini">${esc(m.cat==='農薬'?(m.type+'・'+agentIngNames(m).join('・')):(m.cat+(m.type?'・'+m.type:'')))}${own?'　<b>登録済み</b>':''}</div>${agentTg(m.name)?`<div class="mini pc-tg">🎯 ${esc(agentTg(m.name))}</div>`:''}</div>`;
         r.onclick=()=>{ if(own&&!cats) return; if(on) sel.delete(m.name); else sel.set(m.name,m); draw(); };
         list.appendChild(r);
       }
       const nw=$('#pcNew'); nw.innerHTML='';
-      if(q.trim()&&!all.some(m=>m.name===q.trim())){
+      if(q.trim()&&!all.some(m=>m.name===q.trim())&&!d.querySelector('#pcQuick button.on')){
         const catDef=tc?tc[0]:(cats&&cats[0])||'その他';
         const b=el('button','btn ghost sm',`＋「${esc(q.trim())}」を${catDef}として登録`); b.style.width='100%'; b.style.marginTop='8px';
         b.onclick=()=>{ sel.set(q.trim(),{name:q.trim(),cat:catDef,type:'',ing:[],custom:true}); q=''; $('#pcQ').value=''; draw(); };
@@ -3538,6 +3795,8 @@ function pickCatalog(cats){
       const ok=$('#pcOk'); ok.textContent=sel.size?`選んだ${sel.size}件を追加`:'追加'; ok.disabled=!sel.size;
     };
     $('#pcQ').addEventListener('input',e=>{ q=e.target.value; draw(); });
+    d.querySelectorAll('#pcQuick button').forEach(b=>b.onclick=()=>{ q=q===b.dataset.w?'':b.dataset.w; $('#pcQ').value=q;
+      d.querySelectorAll('#pcQuick button').forEach(x=>x.classList.toggle('on',x.dataset.w===q)); draw(); });
     d.querySelectorAll('.pc-tabs button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; draw(); });
     $('#pcCancel').onclick=()=>closeDlg(null);
     $('#pcOk').onclick=()=>closeDlg([...sel.values()]);
@@ -4290,14 +4549,14 @@ function openLocSwitcher(){
 
 /* ================= 記録フォーム（追加・一括・編集をひとつに） ================= */
 let REC=null;
-function openRecordModal(entry,presetDate){
+function openRecordModal(entry,presetDate,presetCrop){
   const crops=allCrops();
   const sib=entry&&entry.batch?S.entries.filter(x=>x.batch===entry.batch):[];
   REC={
     edit:entry||null,
     scopeAll: sib.length>1,                 // 編集時：一括入力の全品目に反映するか
     kind: entry?entry.kind:'bouj',
-    crops: new Set(entry?(sib.length>1?sib.map(x=>x.crop):[entry.crop]):(crops.length===1?crops:[])),
+    crops: new Set(entry?(sib.length>1?sib.map(x=>x.crop):[entry.crop]):(presetCrop?[presetCrop]:(crops.length===1?crops:[]))),
     items: entry?(entry.items||[]).map(it=>({...it})):[],
     cycle: entry?!!(entry.cycleStart||entry.cycleEnd):null,   // null＝自動で判定
     locOf: Object.fromEntries((entry?(sib.length>1?sib:[entry]):[]).map(x=>[x.crop,x.locId])),
