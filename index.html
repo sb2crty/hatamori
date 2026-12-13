@@ -134,6 +134,34 @@
   .cchip{border:1.5px solid var(--line-strong);background:var(--surface);border-radius:999px;
     padding:8px 13px;font-size:13.5px;font-weight:700;cursor:pointer;user-select:none;color:var(--ink-soft)}
   .cchip.on{background:var(--green);color:#fff;border-color:var(--green)}
+  /* calendar */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+  .cal-title{font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+  .cal-title .mini{font-weight:600}
+  .cal-nav{border:1px solid var(--line-strong);background:var(--surface);border-radius:12px;width:44px;height:40px;font-size:22px;color:var(--green);cursor:pointer}
+  .cal-card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 6px 6px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .cal-dow{text-align:center;font-size:11px;font-weight:700;color:var(--ink-soft);padding:2px 0}
+  .cal-dow.sun,.cal-cell.sun .cd{color:var(--danger)} .cal-dow.sat,.cal-cell.sat .cd{color:var(--frost)}
+  .cal-cell{min-height:74px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);padding:2px 1px 3px;
+    display:flex;flex-direction:column;align-items:center;gap:0;font:inherit;color:var(--ink);cursor:pointer;line-height:1.15;min-width:0}
+  .cal-cell.empty{background:none;border:none;cursor:default}
+  .cal-cell.today{border-color:var(--green);border-width:2px}
+  .cal-cell.sel{background:var(--safe-bg);box-shadow:inset 0 0 0 2px var(--safe)}
+  .cal-cell.future{opacity:.75}
+  .cal-cell .cd{font-size:12px;font-weight:800}
+  .cal-cell .cw{font-size:15px;height:18px}
+  .cal-cell .ct{font-size:10px;white-space:nowrap} .cal-cell .ct b{color:var(--danger);font-weight:700} .cal-cell .ct i{color:var(--frost);font-style:normal;font-weight:700}
+  .cal-cell .cp{font-size:9.5px;color:var(--frost)}
+  .cal-cell .ck{display:flex;gap:1px;margin-top:auto;flex-wrap:wrap;justify-content:center}
+  .cal-cell .ck em{font-style:normal;font-size:9.5px;font-weight:800;color:#fff;background:var(--soil);border-radius:4px;padding:0 2px;line-height:1.4}
+  .cal-cell .ck em.k-bouj{background:var(--warn)} .cal-cell .ck em.k-hiryo{background:var(--safe)} .cal-cell .ck em.k-syukaku{background:var(--caution)}
+  .cal-cell .ck em.k-kansui{background:var(--frost)}
+  .cal-note{text-align:center;margin-top:4px;min-height:1em}
+  .cal-day,.cal-sum{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;margin:12px 0 8px}
+  .cal-day-h{font-weight:800;color:var(--green);margin-bottom:4px}
+  .cal-wx .big{font-size:20px;vertical-align:-2px} .cal-wx .hi{color:var(--danger)} .cal-wx .lo{color:var(--frost)}
+  .cal-sum{font-size:13.5px}
   .cat-h{font-size:12px;font-weight:800;color:var(--green);margin:14px 2px 8px;letter-spacing:.04em}
   .usagebox.bad{border-color:var(--danger);background:var(--danger-bg)}
   .usagebox .limcrop{font-weight:800;margin:8px 0 2px;font-size:13px}
@@ -248,6 +276,7 @@
   .seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;margin-bottom:12px}
   .seg button{flex:1;border:none;background:none;font-family:inherit;font-weight:800;font-size:13px;
     padding:8px;border-radius:8px;color:var(--ink-soft);cursor:pointer}
+  #diarySeg button{font-size:12px;white-space:nowrap;padding-left:1px;padding-right:1px;letter-spacing:-.02em}
   .seg button.on{background:var(--surface);color:var(--green);box-shadow:var(--shadow)}
   /* empty / notice */
   .empty{text-align:center;padding:30px 16px;color:var(--ink-faint);font-size:13.5px}
@@ -330,6 +359,7 @@
   <section class="screen" id="s-diary">
     <div class="seg" id="diarySeg">
       <button data-d="log" class="on">記録</button>
+      <button data-d="cal">カレンダー</button>
       <button data-d="mat">持っている資材</button>
       <button data-d="cyc">作の管理</button>
     </div>
@@ -888,21 +918,41 @@ const CROPS = [
     {n:'西洋ナシ・バートレット',base:'西洋ナシ',v:'バートレット'},
     {n:'西洋ナシ・シルバーベル',base:'西洋ナシ',v:'シルバーベル'},
     {n:'モモ',frost:'semi',pests:['jukubyou','tanso','kurohoshi','haiiro','aburamushi','shinkui','nashimaru','kaigara','umeshiro','kamemushi','hadani'],note:'開花期の晩霜害に注意'},
-    {n:'モモ・日川白鳳',note:'早生',base:'モモ',v:'日川白鳳'},
-    {n:'モモ・白鳳',note:'早生〜中生',base:'モモ',v:'白鳳'},
+    {n:'モモ・ひめこなつ',note:'極早生の黄肉品種。満開後約60日で成熟し、梅雨前に収穫できる',base:'モモ',v:'ひめこなつ'},
+    {n:'モモ・ひめまるこ',note:'極早生の白肉品種（ひめこなつ×紅国見）。ちよひめより早い',base:'モモ',v:'ひめまるこ'},
+    {n:'モモ・ひめっこ',note:'極早生（山梨県育成）。ちよひめより数日早い',base:'モモ',v:'ひめっこ'},
+    {n:'モモ・はつおとめ',note:'極早生（福島県育成）',base:'モモ',v:'はつおとめ'},
+    {n:'モモ・さくひめ',note:'極早生。低温要求量が少なく開花が早いため、晩霜害を受けやすい',base:'モモ',v:'さくひめ'},
     {n:'モモ・ちよひめ',note:'極早生',base:'モモ',v:'ちよひめ'},
     {n:'モモ・はなよめ',note:'早生',base:'モモ',v:'はなよめ'},
+    {n:'モモ・日川白鳳',note:'早生',base:'モモ',v:'日川白鳳'},
+    {n:'モモ・みさか白鳳',note:'早生。白鳳の枝変わり',base:'モモ',v:'みさか白鳳'},
+    {n:'モモ・加納岩白桃',note:'早生',base:'モモ',v:'加納岩白桃'},
+    {n:'モモ・ふくおとめ',note:'早生の黄肉品種',base:'モモ',v:'ふくおとめ'},
+    {n:'モモ・白鳳',note:'早生〜中生',base:'モモ',v:'白鳳'},
+    {n:'モモ・嶺鳳',note:'中生',base:'モモ',v:'嶺鳳'},
+    {n:'モモ・長沢白鳳',note:'中生',base:'モモ',v:'長沢白鳳'},
+    {n:'モモ・なつおとめ',note:'中生',base:'モモ',v:'なつおとめ'},
     {n:'モモ・あかつき',note:'中生',base:'モモ',v:'あかつき'},
+    {n:'モモ・一宮白桃',note:'中生',base:'モモ',v:'一宮白桃'},
     {n:'モモ・なつっこ',note:'中生',base:'モモ',v:'なつっこ'},
     {n:'モモ・浅間白桃',note:'中生',base:'モモ',v:'浅間白桃'},
-    {n:'モモ・川中島白桃',note:'晩生',base:'モモ',v:'川中島白桃'},
     {n:'モモ・清水白桃',note:'中生',base:'モモ',v:'清水白桃'},
-    {n:'モモ・白桃',note:'晩生',base:'モモ',v:'白桃'},
-    {n:'モモ・一宮白桃',note:'中生',base:'モモ',v:'一宮白桃'},
+    {n:'モモ・紅清水',note:'中生',base:'モモ',v:'紅清水'},
     {n:'モモ・まどか',note:'中生',base:'モモ',v:'まどか'},
-    {n:'モモ・黄金桃',note:'晩生。黄肉',base:'モモ',v:'黄金桃'},
+    {n:'モモ・夢しずく',note:'中生',base:'モモ',v:'夢しずく'},
+    {n:'モモ・白麗',note:'中生',base:'モモ',v:'白麗'},
+    {n:'モモ・黄貴妃',note:'中生の黄肉品種',base:'モモ',v:'黄貴妃'},
+    {n:'モモ・川中島白桃',note:'晩生',base:'モモ',v:'川中島白桃'},
+    {n:'モモ・白桃',note:'晩生',base:'モモ',v:'白桃'},
     {n:'モモ・ゆうぞら',note:'晩生',base:'モモ',v:'ゆうぞら'},
+    {n:'モモ・黄金桃',note:'晩生。黄肉',base:'モモ',v:'黄金桃'},
+    {n:'モモ・さくら',note:'晩生',base:'モモ',v:'さくら'},
+    {n:'モモ・幸茜',note:'晩生',base:'モモ',v:'幸茜'},
+    {n:'モモ・おどろき',note:'晩生。大玉',base:'モモ',v:'おどろき'},
+    {n:'モモ・ワッサー',note:'ネクタリンに近い桃。果皮に毛が少ない',base:'モモ',v:'ワッサー'},
     {n:'モモ・ネクタリン',note:'果皮に毛がなく、病害虫の傷が果実に出やすい',base:'モモ',v:'ネクタリン'},
+    {n:'モモ・蟠桃',note:'平たい形の桃',base:'モモ',v:'蟠桃'},
     {n:'スモモ',frost:'semi',pests:['jukubyou','kurohoshi','aburamushi','shinkui','kaigara','umeshiro','kamemushi','hadani'],note:'開花が早く晩霜を受けやすい（危険温度はモモに準じた目安）',stagesFrom:'モモ',k:'プラム すもも'},
     {n:'スモモ・大石早生',note:'早生',base:'スモモ',v:'大石早生'},
     {n:'スモモ・ソルダム',note:'中生',base:'スモモ',v:'ソルダム'},
@@ -1371,6 +1421,32 @@ const AGENTS = [
   P('ミックスパワー','展着剤',['（展着剤）','—']),
   P('ジベレリン','植物成長調整',['ジベレリン','—']),
   P('フルメット液剤','植物成長調整',['ホルクロルフェニュロン','—']),
+  /* --- 家庭園芸用（スプレー・粒剤など。ラベルの登録内容は製品ごとに確認） --- */
+  P('ベニカXネクストスプレー','殺虫殺菌',['還元澱粉糖化物（気門封鎖）','—'],['クロチアニジン','IRAC 4A'],['ピリダリル','IRAC UN'],['ペルメトリン','IRAC 3A'],['マンデストロビン','FRAC 11']),
+  P('ベニカXファインスプレー','殺虫殺菌',['クロチアニジン','IRAC 4A'],['フェンプロパトリン','IRAC 3A'],['メパニピリム','FRAC 9']),
+  P('ベニカXスプレー','殺虫殺菌',['ペルメトリン','IRAC 3A'],['ミクロブタニル','FRAC 3']),
+  P('ベニカグリーンVスプレー','殺虫殺菌',['フェンプロパトリン','IRAC 3A'],['ミクロブタニル','FRAC 3']),
+  P('ベニカベジフルスプレー','殺虫',['クロチアニジン','IRAC 4A']),
+  P('ベニカナチュラルスプレー','殺虫殺菌',['還元澱粉糖化物（気門封鎖）','—'],['調合油（気門封鎖）','—'],['BT（バチルス・チューリンゲンシス）','IRAC 11A']),
+  P('ベニカマイルドスプレー','殺虫殺菌',['還元澱粉糖化物（気門封鎖）','—']),
+  P('パイベニカVスプレー','殺虫',['ピレトリン（除虫菊）','IRAC 3A']),
+  P('ベニカ乳剤','殺虫殺菌',['ペルメトリン','IRAC 3A'],['ミクロブタニル','FRAC 3']),
+  P('ベニカR乳剤','殺虫',['フェンプロパトリン','IRAC 3A']),
+  P('ベニカ水溶剤','殺虫',['クロチアニジン','IRAC 4A']),
+  P('ベニカマツケア','殺虫',['クロチアニジン','IRAC 4A']),
+  P('ベニカXガード粒剤','殺虫殺菌',['クロチアニジン','IRAC 4A'],['BT（バチルス・チューリンゲンシス）','IRAC 11A']),
+  P('オルトランDX粒剤','殺虫',['アセフェート','IRAC 1B'],['クロチアニジン','IRAC 4A']),
+  P('GFオルトラン液剤','殺虫',['アセフェート','IRAC 1B']),
+  P('カダンセーフ','殺虫殺菌',['ソルビタン脂肪酸エステル（気門封鎖）','—']),
+  P('ムシラップ','殺虫',['ソルビタン脂肪酸エステル（気門封鎖）','—']),
+  P('ロハピ','殺虫殺菌',['脂肪酸グリセリド（気門封鎖）','—']),
+  P('アーリーセーフ','殺虫殺菌',['脂肪酸グリセリド（気門封鎖）','—']),
+  P('ハッパ乳剤','殺虫殺菌',['なたね油（気門封鎖）','—']),
+  P('オレート液剤','殺虫',['オレイン酸ナトリウム（気門封鎖）','—']),
+  P('やさお酢','殺菌',['食酢（特定防除資材）','—']),
+  P('サンヨール','殺虫殺菌',['DBEDC','FRAC M01']),
+  P('ナメトックス','殺虫',['メタアルデヒド（ナメクジ用）','—']),
+  P('マイキラー','殺虫',['メタアルデヒド（ナメクジ用）','—']),
 ];
 
 /* ================= 内蔵 肥料・土壌改良材・その他資材 =================
@@ -1392,6 +1468,18 @@ const FERTS = [
   F('被覆尿素（シグモイド型）','肥料','緩効性','40-0-0','水稲の全量基肥など'),
   F('有機配合肥料','肥料','有機配合','6-6-6'),
   F('ぼかし肥料','肥料','有機','4-5-2'),
+  /* --- 家庭園芸用の肥料（成分は製品の表示で確認） --- */
+  F('マグァンプK 中粒','肥料','緩効性','6-40-6','苦土15%入り。元肥に混ぜ込む（約1年効く）'),
+  F('マグァンプK 大粒','肥料','緩効性','6-40-6','苦土15%入り。元肥・果樹や庭木に'),
+  F('プロミック 草花・鉢花用','肥料','置き肥','8-12-10','約2か月効く'),
+  F('マイガーデン 粒状肥料','肥料','緩効性','10-18-7','住友化学園芸。苦土入り'),
+  F('野菜用化成肥料','肥料','化成','8-8-8','製品により成分が異なる'),
+  F('骨粉入り油かす','肥料','有機','4-6-2','置き肥・元肥に'),
+  F('バットグアノ','肥料','有機（リン酸）','1-25-0','リン酸が多い。製品により成分が異なる'),
+  F('鶏ふん（未発酵・乾燥）','肥料','有機','3-6-3','成分は目安。未熟なものは植え付けの2〜3週間前までに施す'),
+  F('カニ殻','肥料','有機','3-4-0','キチン質入り。成分は目安'),
+  F('有機化成 8-8-8','肥料','有機入り化成','8-8-8'),
+  F('一発肥料（元肥一回型）','肥料','緩効性','','追肥なしで育てる設計の肥料。成分は製品ごと'),
   /* --- 単肥（窒素） --- */
   F('硫安','肥料','単肥（窒素）','21-0-0'),
   F('尿素','肥料','単肥（窒素）','46-0-0'),
@@ -1426,12 +1514,29 @@ const FERTS = [
   F('発酵鶏ふん','肥料','有機','3-5-2'),
   F('鶏ふんペレット','肥料','有機','3-5-3'),
   /* --- 液肥・葉面散布 --- */
+  F('メリット青','肥料','液肥（葉面散布）','7-5-3','生科研。多N型：生育促進・葉色改善・樹勢強化。微量要素入り。通常300〜400倍'),
+  F('メリット黄','肥料','液肥（葉面散布）','3-7-6','生科研。少N型：着果促進・果実や根の肥大。微量要素入り。通常300〜400倍'),
+  F('メリット赤','肥料','液肥（葉面散布）','0-10-9','生科研。PK型：成熟・着色促進、徒長抑制。微量要素入り。通常300〜400倍'),
+  F('アミノメリット青','肥料','液肥（葉面散布）','7-4-3','生科研。アミノ酸・核酸入り。500倍目安'),
+  F('アミノメリット黄','肥料','液肥（葉面散布）','3-5-5','生科研。アミノ酸・核酸入り。500倍目安'),
+  F('ハイポネックス原液','肥料','液肥','6-10-5','家庭園芸用。250〜2000倍'),
+  F('微粉ハイポネックス','肥料','液肥（粉末を溶かす）','6.5-6-19','カリ多め。水に溶かして使う'),
+  F('花工場原液','肥料','液肥','8-10-5','住友化学園芸。500〜1000倍'),
+  F('大塚ハウス1号','肥料','液肥（養液）','10-8-27','養液栽培用。2号と組み合わせて使う'),
+  F('大塚ハウス2号','肥料','液肥（養液）','11-0-0','硝酸カルシウム主体。1号と別のタンクで溶かす'),
+  F('OKF1','肥料','液肥（溶かして使う）','15-8-17','灌水同時施肥など'),
   F('液体肥料（汎用）','肥料','液肥','6-10-5'),
   F('液体肥料（窒素・カリ主体）','肥料','液肥','10-4-8'),
   F('アミノ酸液肥','肥料','液肥'),
   F('葉面散布剤（カルシウム剤）','肥料','葉面散布'),
   F('葉面散布剤（微量要素）','肥料','葉面散布'),
   F('葉面散布剤（尿素）','肥料','葉面散布'),
+  F('カルタス','肥料','葉面散布','','生科研。カルシウム剤（CaO 10%）。尻腐れ予防などに'),
+  F('メネデール','肥料','活力剤','','二価鉄イオン入り。発根・植え替え時に（肥料成分はほぼない）'),
+  F('リキダス','肥料','活力剤','','コリン・フルボ酸・アミノ酸入りの活力液'),
+  F('HB-101','肥料','活力剤','','植物抽出液'),
+  F('海藻エキス','肥料','活力剤'),
+  F('木酢液','肥料','活力剤','','土壌改良・活力剤として。農薬としての効果は登録外'),
   /* --- 土壌改良材 --- */
   F('苦土石灰','土壌改良','石灰資材','','酸度（pH）矯正と苦土補給'),
   F('炭酸カルシウム（炭カル）','土壌改良','石灰資材'),
@@ -2706,6 +2811,7 @@ function renderDiary(){
   document.querySelectorAll('#diarySeg button').forEach(b=>b.classList.toggle('on',b.dataset.d===diaryTab));
   if(diaryTab==='mat'){ renderInventory(box); return; }
   if(diaryTab==='cyc'){ renderCycles(box); return; }
+  if(diaryTab==='cal'){ renderCalendar(box); return; }
 
   const add=el('button','btn','＋ 記録を追加'); add.id='recAdd'; add.onclick=()=>openRecordModal(); box.appendChild(add);
   box.appendChild(el('p','mini','品目を複数選ぶと、同じ内容をまとめて記録できます（防除・施肥など全作業共通）。'));
@@ -2723,6 +2829,150 @@ function renderDiary(){
     }
     box.appendChild(entryNode(e));
   }
+}
+/* ================= カレンダー（過去の作業内容と天気） =================
+   日ごとの天気は Open-Meteo の日別値（天気コード・最高/最低気温・降水量）。
+   過去は過去データAPI（archive）、直近92日と16日先までは予報APIの値で補う。地点×月ごとに保存して再取得を減らす。 */
+let calYM=null, calSel=null;
+const calMem={};
+const CAL_DAILY='weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum';
+function wxIcon(c){
+  if(c==null) return '';
+  if(c===0) return '☀️'; if(c<=2) return '🌤️'; if(c===3) return '☁️'; if(c===45||c===48) return '🌫️';
+  if(c>=51&&c<=57) return '🌦️'; if((c>=61&&c<=67)||(c>=80&&c<=82)) return '🌧️';
+  if((c>=71&&c<=77)||c===85||c===86) return '🌨️'; if(c>=95) return '⛈️'; return '☁️';
+}
+function wxText(c){
+  if(c==null) return '';
+  if(c===0) return '快晴'; if(c<=2) return '晴れ'; if(c===3) return 'くもり'; if(c===45||c===48) return '霧';
+  if(c>=51&&c<=57) return '霧雨'; if(c>=61&&c<=67) return '雨'; if(c>=80&&c<=82) return 'にわか雨';
+  if((c>=71&&c<=77)||c===85||c===86) return '雪'; if(c>=95) return '雷雨'; return 'くもり';
+}
+function ymLast(ym){ const [y,m]=ym.split('-').map(Number); return ymd(new Date(y,m,0)); }
+function ymShift(ym,n){ const [y,m]=ym.split('-').map(Number); const d=new Date(y,m-1+n,1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); }
+function calMerge(out,j,onlyMissing){
+  const D=j&&j.daily; if(!D||!D.time) return;
+  for(let i=0;i<D.time.length;i++){
+    const d={code:D.weather_code?D.weather_code[i]:null,tmax:D.temperature_2m_max?D.temperature_2m_max[i]:null,
+      tmin:D.temperature_2m_min?D.temperature_2m_min[i]:null,pr:D.precipitation_sum?D.precipitation_sum[i]:null};
+    if(d.tmax==null&&d.tmin==null&&d.code==null) continue;
+    const o=out[D.time[i]];
+    if(!o||!onlyMissing){ out[D.time[i]]=d; continue; }
+    for(const k of ['code','tmax','tmin','pr']) if(o[k]==null&&d[k]!=null) o[k]=d[k];
+  }
+}
+async function calForecast(loc){
+  const k='F|'+loc.id+'|'+loc.lat+','+loc.lon, c=calMem[k];
+  if(c&&Date.now()-c.at<3600*1000) return c.j;
+  const p=new URLSearchParams({latitude:loc.lat,longitude:loc.lon,daily:CAL_DAILY,timezone:loc.tz||'auto',past_days:'92',forecast_days:'16'});
+  const r=await fetch(omUrl('forecast',p.toString(),S.omKey)); if(!r.ok) throw new Error('天気の取得に失敗しました');
+  const j=await r.json(); calMem[k]={at:Date.now(),j}; return j;
+}
+async function calWeather(loc,ym){
+  const key=loc.id+'|'+(+loc.lat).toFixed(3)+','+(+loc.lon).toFixed(3)+'|'+ym;
+  const today=todayISO(), start=ym+'-01', end=ymLast(ym);
+  if(start>addDays(today,15)) return {};
+  const m=calMem[key]; if(m&&Date.now()-m.at<3600*1000) return m.days;
+  const saved=store.get('calWx')||{};
+  if(saved[key]&&saved[key].full) return (calMem[key]={at:Date.now(),days:saved[key].days}).days;
+  const out={};
+  const aEnd=end<addDays(today,-2)?end:addDays(today,-2);
+  if(start<=aEnd){
+    const p=new URLSearchParams({latitude:loc.lat,longitude:loc.lon,start_date:start,end_date:aEnd,daily:CAL_DAILY,timezone:loc.tz||'auto'});
+    try{ const r=await fetch(omUrl('archive',p.toString(),S.omKey)); if(r.ok) calMerge(out,await r.json(),false); }catch(e){ if(/APIキー/.test(e.message||'')) throw e; }
+  }
+  if(end>=addDays(today,-92)){
+    const j=await calForecast(loc); const D=j.daily||{}; const sub={daily:{}};
+    const idx=(D.time||[]).map((t,i)=>t>=start&&t<=end?i:-1).filter(i=>i>=0);
+    for(const f of Object.keys(D)) sub.daily[f]=idx.map(i=>D[f][i]);
+    calMerge(out,sub,true);
+  }
+  let n=0; for(let d=start;d<=end;d=addDays(d,1)) if(out[d]&&out[d].tmax!=null) n++;
+  const full=end<addDays(today,-7)&&n===+end.slice(8,10);
+  calMem[key]={at:Date.now(),days:out};
+  if(full||end<today){
+    saved[key]={full,at:Date.now(),days:out};
+    const ks=Object.keys(saved); if(ks.length>36) ks.sort((a,b)=>saved[a].at-saved[b].at).slice(0,ks.length-36).forEach(k=>delete saved[k]);
+    store.set('calWx',saved);
+  }
+  return out;
+}
+const KIND_SHORT={bouj:'防',hiryo:'肥',hasyu:'播',teiue:'植',hifuku:'被',kansui:'水',kouki:'耕',josou:'草',syukaku:'収',other:'他'};
+function renderCalendar(box){
+  const today=todayISO();
+  if(!calYM) calYM=today.slice(0,7);
+  if(!calSel||calSel.slice(0,7)!==calYM) calSel=(today.slice(0,7)===calYM)?today:calYM+'-01';
+  const loc=S.locs.find(l=>l.id===S.locId)||S.loc;
+  const ents=S.entries.filter(e=>e.date&&e.date.slice(0,7)===calYM&&(S.locs.length<2||sameLoc(e.locId,S.locId)));
+  const byDay={}; ents.forEach(e=>(byDay[e.date]=byDay[e.date]||[]).push(e));
+  const [y,mo]=calYM.split('-').map(Number);
+  const head=el('div','cal-head');
+  head.innerHTML=`<button class="cal-nav" id="calPrev" aria-label="前の月">‹</button>
+    <div class="cal-title">${y}年${mo}月${loc&&loc.name?`<span class="mini">📍${esc(loc.name)}</span>`:''}</div>
+    <button class="cal-nav" id="calNext" aria-label="次の月">›</button>`;
+  box.appendChild(head);
+  const wrap=el('div','cal-card');
+  const grid=el('div','cal-grid'); grid.id='calGrid';
+  DOW.forEach((d,i)=>grid.appendChild(el('div','cal-dow'+(i===0?' sun':i===6?' sat':''),d)));
+  const first=new Date(y,mo-1,1).getDay(), last=+ymLast(calYM).slice(8,10);
+  for(let i=0;i<first;i++) grid.appendChild(el('div','cal-cell empty'));
+  const wx=calWeather._last&&calWeather._last.key===(loc?loc.id:'')+'|'+calYM?calWeather._last.days:null;
+  for(let d=1;d<=last;d++){
+    const ds=calYM+'-'+String(d).padStart(2,'0'), w=wx&&wx[ds], es=byDay[ds]||[];
+    const dow=(first+d-1)%7;
+    const c=el('button','cal-cell'+(ds===today?' today':'')+(ds===calSel?' sel':'')+(ds>today?' future':'')+(dow===0?' sun':dow===6?' sat':''));
+    c.dataset.date=ds;
+    const kinds=[...new Set(es.map(e=>e.kind))];
+    c.innerHTML=`<span class="cd">${d}</span><span class="cw">${w?wxIcon(w.code):''}</span>
+      ${w&&w.tmax!=null?`<span class="ct"><b>${Math.round(w.tmax)}</b>/<i>${Math.round(w.tmin)}</i></span>`:'<span class="ct"></span>'}
+      ${w&&w.pr>=1?`<span class="cp">☂${w.pr>=10?Math.round(w.pr):w.pr.toFixed(0)}</span>`:''}
+      <span class="ck">${kinds.slice(0,3).map(k=>`<em class="k-${k}">${KIND_SHORT[k]||'・'}</em>`).join('')}${kinds.length>3?'<em>+</em>':''}</span>`;
+    c.onclick=()=>{ calSel=ds; renderDiary(); };
+    grid.appendChild(c);
+  }
+  wrap.appendChild(grid);
+  const note=el('div','mini cal-note'); note.id='calNote';
+  note.textContent=wx?'':'天気を読み込み中…';
+  wrap.appendChild(note);
+  box.appendChild(wrap);
+  $('#calPrev').onclick=()=>{ calYM=ymShift(calYM,-1); calSel=null; renderDiary(); };
+  $('#calNext').onclick=()=>{ calYM=ymShift(calYM,1); calSel=null; renderDiary(); };
+
+  // 選んだ日の詳細
+  const sw=wx&&wx[calSel], se=byDay[calSel]||[];
+  const nd=new Date(calSel+'T00:00');
+  const det=el('div','cal-day'); det.id='calDay';
+  det.innerHTML=`<div class="cal-day-h">${nd.getMonth()+1}月${nd.getDate()}日（${DOW[nd.getDay()]}）</div>
+    <div class="cal-wx">${sw?`<span class="big">${wxIcon(sw.code)}</span> ${esc(wxText(sw.code))}　最高 <b class="hi">${sw.tmax!=null?sw.tmax.toFixed(1):'—'}℃</b>　最低 <b class="lo">${sw.tmin!=null?sw.tmin.toFixed(1):'—'}℃</b>　降水 ${sw.pr!=null?sw.pr.toFixed(1):'—'}mm${calSel>today?'（予報）':''}`
+      :(wx?'この日の天気データはありません':'天気を読み込み中…')}</div>`;
+  box.appendChild(det);
+  if(se.length) se.forEach(e=>box.appendChild(entryNode(e)));
+  else if(calSel<=today) box.appendChild(el('p','mini','この日の記録はありません。'));
+  const add=el('button','btn ghost','＋ この日の記録を追加'); add.id='calAdd'; add.onclick=()=>openRecordModal(null,calSel);
+  box.appendChild(add);
+
+  // 月のまとめ
+  if(wx){
+    const vals=Object.entries(wx).filter(([d])=>d.slice(0,7)===calYM&&d<=today).map(([,v])=>v);
+    const pr=vals.reduce((a,v)=>a+(v.pr||0),0), rainy=vals.filter(v=>(v.pr||0)>=1).length;
+    const tx=vals.map(v=>v.tmax).filter(v=>v!=null), tn=vals.map(v=>v.tmin).filter(v=>v!=null);
+    const frost=tn.filter(v=>v<=0).length;
+    const cnt={}; ents.forEach(e=>cnt[e.kind]=(cnt[e.kind]||0)+1);
+    const sm=el('div','cal-sum'); sm.id='calSum';
+    sm.innerHTML=`<div class="cal-day-h">${mo}月のまとめ${today.slice(0,7)===calYM?'（今日まで）':''}</div>
+      <div>${vals.length?`降水 ${pr.toFixed(0)}mm（雨の日 ${rainy}日）　最高 ${tx.length?Math.max(...tx).toFixed(1):'—'}℃　最低 ${tn.length?Math.min(...tn).toFixed(1):'—'}℃${frost?`　0℃以下 ${frost}日`:''}`:'天気データなし'}</div>
+      <div>${ents.length?Object.entries(cnt).map(([k,n])=>`${kindOf(k).n} ${n}件`).join('・'):'作業の記録なし'}</div>`;
+    box.appendChild(sm);
+  }
+  box.appendChild(el('p','mini',`天気：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（CC BY 4.0）の日別値。過去は再解析データのため、実際の観測値とずれることがあります。`));
+
+  if(!wx&&loc&&loc.lat!=null){
+    const ym=calYM, lid=loc.id;
+    calWeather(loc,ym).then(days=>{
+      calWeather._last={key:lid+'|'+ym,days};
+      if(diaryTab==='cal'&&calYM===ym&&S.locId===lid&&document.querySelector('#view-diary.on,#diaryContent')) renderDiary();
+    }).catch(e=>{ const n=$('#calNote'); if(n) n.textContent='天気を取得できませんでした：'+(e.message||'通信エラー'); });
+  } else if(!loc||loc.lat==null){ note.textContent='地点を登録すると天気も表示します'; }
 }
 function racBadges(ing){ return (ing||[]).map(x=>x[1]).filter(r=>r&&r!=='—').map(r=>`<span class="rac" style="background:${racColor(r)}">${esc(r)}</span>`).join(''); }
 function npkBadge(m){ return m&&m.npk?`<span class="npk">${esc(m.npk)}</span>`:''; }
@@ -4040,7 +4290,7 @@ function openLocSwitcher(){
 
 /* ================= 記録フォーム（追加・一括・編集をひとつに） ================= */
 let REC=null;
-function openRecordModal(entry){
+function openRecordModal(entry,presetDate){
   const crops=allCrops();
   const sib=entry&&entry.batch?S.entries.filter(x=>x.batch===entry.batch):[];
   REC={
@@ -4058,7 +4308,7 @@ function openRecordModal(entry){
     ${sib.length>1?`<label class="togrow" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 2px;background:var(--surface-2)">
       <div><div class="t" style="font-size:13.5px">一括入力した${sib.length}品目にまとめて反映</div><div class="s">オフにすると「${esc(entry.crop)}」の記録だけを直します</div></div>
       <span class="switch"><input type="checkbox" id="r_scope" checked><span class="slider"></span></span></label>`:''}
-    <label class="fld">日付</label><input id="r_date" type="date" value="${entry?entry.date:todayISO()}">
+    <label class="fld">日付</label><input id="r_date" type="date" value="${entry?entry.date:(presetDate||todayISO())}">
     <label class="fld">作業</label>
     <div class="crop-grid" id="r_kind">${KINDS.map(k=>`<div class="cchip${k.k===REC.kind?' on':''}" data-k="${k.k}">${k.n}</div>`).join('')}</div>
     <label class="fld">品目 <span class="mini" style="font-weight:600">複数選ぶと同じ内容で一括記録</span></label>
